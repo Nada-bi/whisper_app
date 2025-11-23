@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whisper Transcription</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎧 Transcription Audio Whisper</h1>
+            <p>Transcrivez vos fichiers audio en texte avec l'IA</p>
+        </header>
+
+        <div class="upload-section">
+            <h2>📤 Uploader un fichier audio</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" id="audioFile" name="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.aac" required>
+                    <label for="audioFile" class="file-label">
+                        <span class="file-button">Choisir un fichier</span>
+                        <span class="file-name">Aucun fichier sélectionné</span>
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Transcrire</span>
+                    <span class="btn-loading" style="display: none;">Transcription en cours...</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>📝 Résultat de la transcription</h2>
+            <div class="result-card">
+                <div class="file-info">
+                    <strong>Fichier :</strong> <span id="fileName"></span>
+                </div>
+                <div class="transcription">
+                    <h4>Transcription :</h4>
+                    <div class="text-output" id="transcriptionText"></div>
+                </div>
+                <button class="copy-btn" id="copyBtn">Copier le texte</button>
+            </div>
+        </div>
+
+        <div class="transcripts-section">
+            <h2>📁 Historique des transcriptions</h2>
+            <button class="refresh-btn" id="refreshBtn">🔄 Actualiser</button>
+            <div class="transcripts-list" id="transcriptsList"></div>
+        </div>
+
+        <div class="status-section">
+            <h3>État du service</h3>
+            <div id="healthStatus"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
